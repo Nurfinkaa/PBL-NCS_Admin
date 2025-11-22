@@ -1,0 +1,181 @@
+<?php 
+// File: admin/arsip/tambah_pengabdian.php
+session_start();
+
+$page_title = "Tambah Pengabdian Masyarakat";
+$current_page = "tambah_pengabdian";
+$base_url = '../';
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $page_title; ?></title>
+    <link rel="stylesheet" href="<?php echo $base_url; ?>/admin/asset/css/style_admin.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>ADMIN NCS LAB</h2>
+        
+        <a href="../index.php">Dashboard</a>
+        
+        <a href="../beranda/edit_beranda.php">Edit Beranda & Deskripsi</a>
+        <a href="../beranda/edit_banner.php">Edit Banner Utama</a>
+        
+        <div class="menu-header">PENGATURAN TAMPILAN</div>
+        <a href="../profil/edit_logo.php">Edit Logo Polinema & JTI</a>
+        <a href="../include/edit_header.php">Edit Header Title</a>
+        <a href="../include/edit_footer.php">Edit Footer Details</a>
+
+        <div class="menu-header">MANAJEMEN KONTEN</div>
+        
+        <div class="dropdown-item">
+            <a href="javascript:void(0);" class="dropdown-toggle" onclick="toggleMenu('manajemenKonten')">
+                PROFIL
+                <span class="dropdown-icon" id="icon-manajemenKonten">></span>
+            </a>
+            <div class="submenu-wrapper" id="manajemenKonten">
+                <a href="../profil/edit_visi_misi.php">Visi & Misi</a>
+                <a href="../profil/edit_struktur.php">Struktur Organisasi</a>
+            </div>
+        </div>
+        
+        <div class="dropdown-item">
+            <a href="javascript:void(0);" class="dropdown-toggle" onclick="toggleMenu('galeriMenu')">
+                GALERI
+                <span class="dropdown-icon" id="icon-galeriMenu">></span>
+            </a>
+            <div class="submenu-wrapper" id="galeriMenu">
+                <div class="menu-subheader">GALERI FOTO/VIDEO</div>
+                <a href="../galeri/tambah_galeri.php">Tambah Galeri</a>
+                <a href="../galeri/edit_galeri.php">Kelola Galeri</a>
+                <div class="menu-subheader">AGENDA</div>
+                <a href="../galeri/tambah_agenda.php">Tambah Agenda</a>
+                <a href="../galeri/edit_agenda.php">Kelola Agenda</a>
+            </div>
+        </div>
+        
+        <div class="dropdown-item">
+            <a href="javascript:void(0);" class="dropdown-toggle" onclick="toggleMenu('arsipMenu')">
+                ARSIP
+                <span class="dropdown-icon" id="icon-arsipMenu">></span>
+            </a>
+            <div class="submenu-wrapper" id="arsipMenu">
+                <div class="menu-subheader">PENELITIAN</div>
+                <a href="tambah_penelitian.php">Tambah Penelitian</a>
+                <a href="edit_penelitian.php">Kelola Penelitian</a>
+                <div class="menu-subheader">PENGABDIAN</div>
+                <a href="tambah_pengabdian.php" class="active">Tambah Pengabdian</a>
+                <a href="edit_pengabdian.php">Kelola Pengabdian</a>
+            </div>
+        </div>
+
+        <div class="dropdown-item">
+            <a href="javascript:void(0);" class="dropdown-toggle" onclick="toggleMenu('layananMenu')">
+                LAYANAN
+                <span class="dropdown-icon" id="icon-layananMenu">></span>
+            </a>
+            <div class="submenu-wrapper" id="layananMenu">
+                <a href="../layanan/edit_sarana_prasarana.php">Sarana & Prasarana</a>
+                <a href="../layanan/lihat_pesan.php">Pesan Konsultatif</a>
+            </div>
+        </div>
+        
+        <a href="../logout.php" style="margin-top: 20px;">Logout</a>
+    </div>
+
+    <div class="content">
+        <div class="admin-header">
+            <h1><?php echo $page_title; ?></h1>
+        </div>
+        
+        <form id="formPengabdian" method="POST" onsubmit="return validateForm('formPengabdian')">
+            
+            <fieldset>
+                <legend>Informasi Pengabdian</legend>
+                
+                <div class="form-group">
+                    <label for="judul_pengabdian">Judul Pengabdian <span style="color: red;">*</span></label>
+                    <input type="text" id="judul_pengabdian" name="judul_pengabdian" required
+                           placeholder="Masukkan judul pengabdian masyarakat">
+                </div>
+                
+                <div class="form-group">
+                    <label for="skema">Skema Pengabdian <span style="color: red;">*</span></label>
+                    <select id="skema" name="skema" required>
+                        <option value="">-- Pilih Skema --</option>
+                        <option value="PKM">Program Kemitraan Masyarakat (PKM)</option>
+                        <option value="PPM">Program Pemberdayaan Masyarakat (PPM)</option>
+                        <option value="PPDM">Program Pengembangan Desa Mitra (PPDM)</option>
+                        <option value="Mandiri">Mandiri</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tahun">Tahun Pelaksanaan <span style="color: red;">*</span></label>
+                    <input type="number" id="tahun" name="tahun" required 
+                           min="2000" max="2030" 
+                           value="<?php echo date('Y'); ?>">
+                </div>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Tim Pengabdian</legend>
+                
+                <div class="form-group">
+                    <label for="id_ketua">Ketua Tim <span style="color: red;">*</span></label>
+                    <select id="id_ketua" name="id_ketua" required>
+                        <option value="">-- Pilih Ketua Tim --</option>
+                        <option value="1">Dr. Ahmad Fauzi, M.Kom</option>
+                        <option value="2">Siti Nurhaliza, M.T</option>
+                        <option value="3">Budi Santoso, M.Kom</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="anggota">Anggota Tim (Opsional)</label>
+                    <textarea id="anggota" name="anggota" rows="3"
+                              placeholder="Tuliskan nama anggota tim (pisahkan dengan koma)"></textarea>
+                </div>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Detail Kegiatan</legend>
+                
+                <div class="form-group">
+                    <label for="mitra">Mitra/Lokasi Pengabdian</label>
+                    <input type="text" id="mitra" name="mitra" 
+                           placeholder="Nama mitra atau lokasi pengabdian">
+                </div>
+                
+                <div class="form-group">
+                    <label for="deskripsi">Deskripsi Kegiatan</label>
+                    <textarea id="deskripsi" name="deskripsi" rows="6"
+                              placeholder="Jelaskan ringkasan kegiatan pengabdian..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sumber_dana">Sumber Dana</label>
+                    <input type="text" id="sumber_dana" name="sumber_dana" 
+                           placeholder="Contoh: DIKTI, Internal Politeknik">
+                </div>
+            </fieldset>
+            
+            <div class="form-group" style="padding: 0 20px;">
+                <button type="submit" class="btn-primary" name="submit">
+                    Simpan Pengabdian
+                </button>
+                <a href="edit_pengabdian.php" class="btn-secondary" 
+                   style="margin-left: 10px; text-decoration: none; display: inline-block;">
+                    Batal
+                </a>
+            </div>
+            
+        </form>
+    </div>
+
+    <script src="<?php echo $base_url; ?>/admin/asset/js/script_admin.js"></script>
+</body>
+</html>

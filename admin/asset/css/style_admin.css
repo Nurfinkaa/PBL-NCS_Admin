@@ -1,0 +1,689 @@
+/* File: admin/asset/css/style_admin.css - COMPLETE VERSION */
+
+/* ============================================
+   1. VARIABEL WARNA & RESET
+   ============================================ */
+:root {
+    --midnight-blue: #060771;
+    --accent-yellow: #FCD917;
+    --primary-color: var(--midnight-blue);
+    --white: #ffffff;
+    --light-gray: #f4f4f4;
+    --hover-blue: #1a1a8e;
+    --success-green: #28a745;
+    --danger-red: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   2. BASE STYLING
+   ============================================ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-gray);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============================================
+   3. SIDEBAR NAVIGATION
+   ============================================ */
+.sidebar {
+    height: 100vh;
+    width: 250px;
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    overflow-y: auto;
+    padding-top: 20px;
+    color: var(--white);
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin: 0 15px 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 1.5em;
+}
+
+/* Menu Header */
+.sidebar .menu-header {
+    color: var(--accent-yellow);
+    padding: 15px 15px 8px 15px;
+    margin-top: 25px;
+    margin-bottom: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: block;
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.sidebar .menu-header:first-of-type {
+    border-top: none;
+    margin-top: 15px;
+}
+
+/* Menu Links */
+.sidebar a {
+    padding: 12px 15px;
+    text-decoration: none;
+    font-size: 16px;
+    color: var(--white);
+    display: block;
+    transition: background-color 0.2s, border-left 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: var(--hover-blue);
+    border-left: 5px solid var(--accent-yellow);
+    padding-left: 10px;
+}
+
+/* ============================================
+   4. DROPDOWN MENU STYLING
+   ============================================ */
+.sidebar .dropdown-item {
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 2px;
+}
+
+.sidebar .dropdown-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sidebar .dropdown-item:hover > .dropdown-toggle {
+    background-color: var(--hover-blue);
+}
+
+.sidebar .dropdown-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--accent-yellow);
+    min-width: 20px;
+    text-align: center;
+}
+
+.sidebar .dropdown-icon.active {
+    transform: rotate(90deg);
+}
+
+/* Submenu Wrapper */
+.sidebar .submenu-wrapper {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease-in-out;
+    background-color: rgba(26, 26, 142, 0.5);
+}
+
+.sidebar .submenu-wrapper a {
+    padding-left: 35px;
+    font-size: 15px;
+    background-color: transparent;
+    border-left: none;
+}
+
+.sidebar .submenu-wrapper a:hover {
+    background-color: rgba(26, 26, 142, 0.8);
+    border-left: 5px solid var(--accent-yellow);
+    padding-left: 30px;
+}
+
+/* Sub-header dalam submenu */
+.sidebar .submenu-wrapper .menu-subheader {
+    color: var(--accent-yellow);
+    padding: 10px 15px 5px 35px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 3px;
+    opacity: 0.9;
+}
+
+/* ============================================
+   5. CONTENT AREA
+   ============================================ */
+.content {
+    margin-left: 250px;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-grow: 1;
+    min-height: 100vh;
+    background-color: var(--light-gray);
+}
+
+.admin-header {
+    background: linear-gradient(135deg, var(--white) 0%, #f8f9fa 100%);
+    padding: 20px 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    border-left: 5px solid var(--accent-yellow);
+    border-radius: 4px;
+}
+
+.admin-header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.content > p {
+    background-color: var(--white);
+    padding: 20px 25px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* ============================================
+   6. FORM STYLING
+   ============================================ */
+.form-group {
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: var(--white);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(6, 7, 113, 0.1);
+}
+
+/* Fieldset */
+fieldset {
+    border: none;
+    background-color: var(--white);
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+legend {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--light-gray);
+    padding: 0 20px 10px 20px;
+    width: 90%;
+}
+
+/* ============================================
+   7. TABLE STYLING
+   ============================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+table thead th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s;
+}
+
+table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+table tbody td {
+    padding: 12px 15px;
+    color: #333;
+}
+
+table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* ============================================
+   8. BUTTON STYLING
+   ============================================ */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-blue);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: var(--white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 16px;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-success {
+    background-color: var(--success-green);
+    color: var(--white);
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 14px;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.btn-danger {
+    background-color: var(--danger-red);
+    color: var(--white);
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 14px;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.btn-warning {
+    background-color: var(--accent-yellow);
+    color: #333;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-warning:hover {
+    background-color: #e0be15;
+}
+
+/* ============================================
+   9. ALERT MESSAGES
+   ============================================ */
+.alert-success {
+    background-color: #d4edda;
+    color: var(--success-green);
+    border: 1px solid #c3e6cb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    border-left: 4px solid var(--success-green);
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: var(--danger-red);
+    border: 1px solid #f5c6cb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    border-left: 4px solid var(--danger-red);
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    border-left: 4px solid #17a2b8;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    border-left: 4px solid var(--accent-yellow);
+}
+
+/* ============================================
+   10. UTILITY CLASSES
+   ============================================ */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid var(--accent-yellow);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   11. SCROLLBAR STYLING
+   ============================================ */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(252, 217, 23, 0.5);
+    border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-yellow);
+}
+
+/* ============================================
+   12. RESPONSIVE DESIGN
+   ============================================ */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .content {
+        margin-left: 200px;
+    }
+
+    .sidebar h2 {
+        font-size: 1.2em;
+    }
+
+    .sidebar a {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    table thead th,
+    table tbody td {
+        padding: 10px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .content {
+        margin-left: 180px;
+        padding: 15px;
+    }
+
+    .admin-header h1 {
+        font-size: 1.4em;
+    }
+
+    .sidebar h2 {
+        font-size: 1em;
+    }
+}
+
+/* ============================================
+   13. ADDITIONAL COMPONENTS
+   ============================================ */
+
+/* Card Component */
+.card {
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.card-header h3 {
+    color: var(--primary-color);
+    margin: 0;
+}
+
+/* Badge Component */
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background-color: var(--success-green);
+    color: var(--white);
+}
+
+.badge-danger {
+    background-color: var(--danger-red);
+    color: var(--white);
+}
+
+.badge-warning {
+    background-color: var(--accent-yellow);
+    color: #333;
+}
+
+.badge-info {
+    background-color: #17a2b8;
+    color: var(--white);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.pagination a,
+.pagination span {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: background-color 0.3s;
+}
+
+.pagination a:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.pagination .active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+/* Search Box */
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* ============================================
+   14. PRINT STYLES
+   ============================================ */
+@media print {
+    .sidebar,
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger,
+    .btn-success {
+        display: none;
+    }
+
+    .content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
